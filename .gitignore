@@ -1,0 +1,30 @@
+# Virtual Environment
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Dados (muito grandes para git)
+data/raw/
+data/processed/
+results/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Modelos treinados (grandes)
+*.pt
+*.pth
+*.ckpt
