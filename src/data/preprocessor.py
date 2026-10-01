@@ -115,10 +115,11 @@ class CreditCardPreprocessor:
 
                 # Features PCA (médias)
                 **{f'V{i}_mean': float(window_df[f'V{i}'].mean())
-                   for i in range(1, 15)},  # V1-V14 (mais importantes)
+                for i in range(1, 15)},  # V1-V14 (mais importantes)
 
-                # Target: será fraude na próxima janela? (para previsão)
-                'is_anomaly':      int(window_df['Class'].sum() > 0),
+                # Anomalia = taxa de fraude ACIMA da média global (0.17%)
+                # Isso cria classes mais balanceadas
+                'is_anomaly': int(window_df['Class'].mean() > 0.003),
             }
             windows.append(row)
 
@@ -203,8 +204,8 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
     preprocessor = CreditCardPreprocessor(
-        window_size=3600,  # 1 hora
-        step_size=1800,    # 30 minutos
+        window_size=1800,  # 30 minutos
+        step_size=600,    # 10 minutos
     )
 
     df_raw, df_windows, train, val, test = preprocessor.run_pipeline()
