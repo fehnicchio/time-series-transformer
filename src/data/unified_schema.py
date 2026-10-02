@@ -136,12 +136,8 @@ class DatasetLoader:
                 'timestamp':   df['unix_time'],
                 'amount':      df['amt'],
                 'amount_log':  np.log1p(df['amt']),
-                'hour':        pd.to_datetime(
-                                   df['trans_date_trans_time']
-                               ).dt.hour,
-                'day_of_week': pd.to_datetime(
-                                   df['trans_date_trans_time']
-                               ).dt.dayofweek,
+                'hour':        pd.to_datetime(df['trans_date_trans_time']).dt.hour,
+                'day_of_week': pd.to_datetime(df['trans_date_trans_time']).dt.dayofweek,
                 'channel':     'credit_card',
                 'source':      f'fraud_train_test_{label}',
                 'is_fraud':    df['is_fraud'].astype(int),
