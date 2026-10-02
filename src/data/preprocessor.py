@@ -87,6 +87,19 @@ class CreditCardPreprocessor:
         windows = []
         max_time = int(df['Time'].max())
 
+        # Calcular threshold dinâmico ANTES do loop
+        # (precisa de uma passagem prévia para calcular)
+        fraud_rates = []
+        for s in range(0, max_time - self.window_size + 1, self.step_size):
+            mask = (df['Time'] >= s) & (df['Time'] < s + self.window_size)
+            w = df[mask]
+            if len(w) > 0:
+                fraud_rates.append(float(w['Class'].mean()))
+
+        # Threshold = percentil 75 (top 25% das janelas mais suspeitas)
+        anomaly_threshold = float(np.percentile(fraud_rates, 75)) if fraud_rates else 0.001
+        logger.info(f"  Threshold dinâmico: {anomaly_threshold:.6f}")
+
         for start in range(0, max_time - self.window_size + 1, self.step_size):
             end  = start + self.window_size
             mask = (df['Time'] >= start) & (df['Time'] < end)
@@ -117,9 +130,9 @@ class CreditCardPreprocessor:
                 **{f'V{i}_mean': float(window_df[f'V{i}'].mean())
                 for i in range(1, 15)},  # V1-V14 (mais importantes)
 
-                # Anomalia = taxa de fraude ACIMA da média global (0.17%)
-                # Isso cria classes mais balanceadas
-                'is_anomaly': int(window_df['Class'].mean() > 0.003),
+                # Calcular threshold dinâmico baseado no percentil 75 da fraud_rate
+                # Isso garante sempre ~25% de anomalias independente do window_size
+                'is_anomaly': int(window_df['Class'].mean() > anomaly_threshold),
             }
             windows.append(row)
 
@@ -134,20 +147,53 @@ class CreditCardPreprocessor:
         df: pd.DataFrame,
         train_ratio: float = 0.7,
         val_ratio:   float = 0.15,
-    ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    ) -> tuple:
         """
-        Divide em treino/validação/teste (temporal — sem embaralhar).
-        Importante: séries temporais NÃO podem ser embaralhadas.
+        Split estratificado que preserva a proporção de anomalias
+        em cada conjunto, mantendo ordem temporal dentro de cada bloco.
+
+        Estratégia: divide o dataset em blocos e distribui os blocos
+        entre treino/val/teste de forma estratificada.
         """
-        n     = len(df)
-        n_train = int(n * train_ratio)
-        n_val   = int(n * val_ratio)
+        n_blocks = 10  # divide em 10 blocos temporais
 
-        train = df.iloc[:n_train]
-        val   = df.iloc[n_train:n_train + n_val]
-        test  = df.iloc[n_train + n_val:]
+        block_size = len(df) // n_blocks
+        blocks = []
 
-        logger.info(f"✅ Split: treino={len(train)} | val={len(val)} | teste={len(test)}")
+        for i in range(n_blocks):
+            start = i * block_size
+            end   = start + block_size if i < n_blocks - 1 else len(df)
+            blocks.append(df.iloc[start:end])
+
+        # Separar blocos com e sem anomalias
+        blocks_with_anomaly    = [b for b in blocks if b['is_anomaly'].sum() > 0]
+        blocks_without_anomaly = [b for b in blocks if b['is_anomaly'].sum() == 0]
+
+        def allocate(block_list, train_r, val_r):
+            n     = len(block_list)
+            n_tr  = max(1, int(n * train_r))
+            n_val = max(1, int(n * val_r))
+            return (
+                block_list[:n_tr],
+                block_list[n_tr:n_tr + n_val],
+                block_list[n_tr + n_val:],
+            )
+
+        # Distribuir blocos com anomalia
+        tr_a, val_a, te_a = allocate(blocks_with_anomaly,    train_ratio, val_ratio)
+        # Distribuir blocos sem anomalia
+        tr_n, val_n, te_n = allocate(blocks_without_anomaly, train_ratio, val_ratio)
+
+        # Combinar e ordenar temporalmente
+        train = pd.concat(tr_a  + tr_n ).sort_values('window_start').reset_index(drop=True)
+        val   = pd.concat(val_a + val_n).sort_values('window_start').reset_index(drop=True)
+        test  = pd.concat(te_a  + te_n ).sort_values('window_start').reset_index(drop=True)
+
+        logger.info(f"✅ Split estratificado:")
+        logger.info(f"   Treino : {len(train):4d} janelas | {train['is_anomaly'].sum():3d} anomalias ({train['is_anomaly'].mean()*100:.1f}%)")
+        logger.info(f"   Val    : {len(val):4d} janelas | {val['is_anomaly'].sum():3d} anomalias ({val['is_anomaly'].mean()*100:.1f}%)")
+        logger.info(f"   Teste  : {len(test):4d} janelas | {test['is_anomaly'].sum():3d} anomalias ({test['is_anomaly'].mean()*100:.1f}%)")
+
         return train, val, test
 
     def run_pipeline(
