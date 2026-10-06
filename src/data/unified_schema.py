@@ -153,52 +153,89 @@ class DatasetLoader:
     def load_pix_fraud(
         path: str = "data/raw/pix-fraud/comprovantes_pix_10000_anomalias.csv",
     ) -> pd.DataFrame:
-        """PIX Fraud BR dataset."""
+        """PIX Fraud BR dataset — com detecção automática de separador."""
         if not Path(path).exists():
             logger.warning(f"PIX Fraud não encontrado: {path}")
-            logger.warning("Tente: https://www.kaggle.com/datasets/juniorbueno/pix-banking-transaction")
             return pd.DataFrame()
 
         logger.info("Carregando PIX Fraud BR...")
-        df = pd.read_csv(path)
 
-        # Detectar colunas automaticamente
+        # Detectar separador automaticamente
+        with open(path, 'r', encoding='utf-8', errors='replace') as f:
+            first_line = f.readline()
+
+        sep = ';' if first_line.count(';') > first_line.count(',') else ','
+        logger.info(f"  Separador detectado: '{sep}'")
+
+        df = pd.read_csv(path, sep=sep, encoding='utf-8', encoding_errors='replace')
         logger.info(f"  Colunas: {list(df.columns)}")
+        logger.info(f"  Shape: {df.shape}")
 
-        # Mapeamento flexível de colunas comuns
-        col_map = {
-            'amount':    next((c for c in df.columns if 'amount' in c.lower() or 'valor' in c.lower()), None),
-            'timestamp': next((c for c in df.columns if 'time' in c.lower() or 'date' in c.lower() or 'data' in c.lower()), None),
-            'is_fraud':  next((c for c in df.columns if 'fraud' in c.lower() or 'fraude' in c.lower()), None),
-        }
+        # Mapeamento flexível de colunas
+        def find_col(df, keywords):
+            for col in df.columns:
+                if any(kw in col.lower() for kw in keywords):
+                    return col
+            return None
 
-        logger.info(f"  Mapeamento detectado: {col_map}")
+        amount_col    = find_col(df, ['valor', 'amount', 'amt', 'value'])
+        timestamp_col = find_col(df, ['datahora', 'data', 'date', 'time', 'timestamp'])
+        fraud_col     = find_col(df, ['anomalia', 'fraud', 'fraude', 'is_fraud', 'label'])
 
-        if not all(col_map.values()):
+        logger.info(f"  Mapeamento: amount={amount_col} | "
+                    f"timestamp={timestamp_col} | fraud={fraud_col}")
+
+        if not all([amount_col, timestamp_col, fraud_col]):
             logger.error("Não foi possível mapear colunas do PIX Fraud")
             logger.info(f"  Colunas disponíveis: {list(df.columns)}")
             return pd.DataFrame()
 
+        # Processar valores
+        amount_vals = pd.to_numeric(
+            df[amount_col].astype(str).str.replace(',', '.', regex=False),
+            errors='coerce'
+        ).fillna(0)
+
         # Processar timestamp
-        ts_col = col_map['timestamp']
-        if df[ts_col].dtype == 'object':
-            ts = pd.to_datetime(df[ts_col], errors='coerce').astype(np.int64) // 1e9
-        else:
-            ts = df[ts_col]
+        ts_raw = df[timestamp_col]
+        try:
+            ts = pd.to_datetime(ts_raw, errors='coerce')
+            hours = ts.dt.hour.fillna(0).astype(int)
+            dows  = ts.dt.dayofweek.fillna(0).astype(int)
+            ts_unix = ts.astype(np.int64) // 1_000_000_000
+        except Exception:
+            ts_unix = pd.to_numeric(ts_raw, errors='coerce').fillna(0)
+            hours   = ((ts_unix % 86400) // 3600).astype(int)
+            dows    = ((ts_unix // 86400) % 7).astype(int)
+
+        # Processar fraud label
+        fraud_raw = df[fraud_col].astype(str).str.lower().str.strip()
+        fraud_vals = fraud_raw.map({
+            '1': 1, 'true': 1, 'sim': 1, 'yes': 1, 'fraud': 1,
+            'fraude': 1, 'anomalia': 1, '1.0': 1,
+            '0': 0, 'false': 0, 'nao': 0, 'não': 0, 'no': 0,
+            'normal': 0, '0.0': 0,
+        }).fillna(0).astype(int)
 
         result = pd.DataFrame({
-            'timestamp':   ts,
-            'amount':      df[col_map['amount']],
-            'amount_log':  np.log1p(df[col_map['amount']].abs()),
-            'hour':        pd.to_datetime(df[ts_col], errors='coerce').dt.hour,
-            'day_of_week': pd.to_datetime(df[ts_col], errors='coerce').dt.dayofweek,
+            'timestamp':   ts_unix.astype(float),
+            'amount':      amount_vals,
+            'amount_log':  np.log1p(amount_vals.abs()),
+            'hour':        hours,
+            'day_of_week': dows,
             'channel':     'pix',
             'source':      'pix_fraud_br',
-            'is_fraud':    df[col_map['is_fraud']].astype(int),
+            'is_fraud':    fraud_vals,
         })
 
+        # Remover linhas inválidas
+        result = result.dropna(subset=['timestamp', 'amount'])
+        result = result[result['amount'] >= 0]
+
         logger.info(f"  PIX: {len(result):,} transações | "
-                    f"Fraudes: {result['is_fraud'].sum():,} ({result['is_fraud'].mean()*100:.2f}%)")
+                    f"Fraudes: {result['is_fraud'].sum():,} "
+                    f"({result['is_fraud'].mean()*100:.2f}%)")
+
         return result
 
 
@@ -337,7 +374,7 @@ class UnifiedDatasetBuilder:
         print(f"  Total de transações : {len(df):>12,}")
         print(f"  Total de fraudes    : {df['is_fraud'].sum():>12,}")
         print(f"  Taxa de fraude      : {df['is_fraud'].mean()*100:>11.3f}%")
-        print(f"  Período             : {df['timestamp'].min():.0f} → {df['timestamp'].max():.0f}")
+        print(f"  Período             : {df['timestamp'].min():.0f} → {df['timestamp'].max():.0f} seg")
 
         print(f"\n  Por canal:")
         for channel, grp in df.groupby('channel'):
@@ -355,38 +392,56 @@ class UnifiedDatasetBuilder:
         df:          pd.DataFrame,
         train_ratio: float = 0.70,
         val_ratio:   float = 0.15,
-        save_path:   str   = "data/processed/unified/",
-    ) -> tuple:
-        """Split temporal estratificado por canal."""
+        save_path:   str   = "data/processed/unified/",) -> tuple:
+        """
+        Split temporal estratificado por canal E por classe.
+        Garante proporção similar de fraudes em todos os splits.
+        """
         splits = {'train': [], 'val': [], 'test': []}
 
-        # Fazer split por canal para garantir representação
         for channel, grp in df.groupby('channel'):
-            grp = grp.sort_values('timestamp')
-            n   = len(grp)
-            n_tr  = int(n * train_ratio)
-            n_val = int(n * val_ratio)
+            grp = grp.sort_values('timestamp').reset_index(drop=True)
 
-            splits['train'].append(grp.iloc[:n_tr])
-            splits['val'].append(grp.iloc[n_tr:n_tr + n_val])
-            splits['test'].append(grp.iloc[n_tr + n_val:])
+            # Separar fraudes e normais dentro do canal
+            fraud  = grp[grp['is_fraud'] == 1]
+            normal = grp[grp['is_fraud'] == 0]
 
+            def temporal_split(sub_df):
+                """Split temporal simples."""
+                n     = len(sub_df)
+                n_tr  = int(n * train_ratio)
+                n_val = int(n * val_ratio)
+                return (
+                    sub_df.iloc[:n_tr],
+                    sub_df.iloc[n_tr:n_tr + n_val],
+                    sub_df.iloc[n_tr + n_val:],
+                )
+
+            # Split independente para fraudes e normais
+            f_tr, f_val, f_te = temporal_split(fraud)
+            n_tr, n_val, n_te = temporal_split(normal)
+
+            splits['train'].append(pd.concat([f_tr, n_tr]))
+            splits['val'].append(pd.concat([f_val, n_val]))
+            splits['test'].append(pd.concat([f_te, n_te]))
+
+        # Concatenar e ordenar
         train = pd.concat(splits['train']).sort_values('timestamp').reset_index(drop=True)
         val   = pd.concat(splits['val']).sort_values('timestamp').reset_index(drop=True)
         test  = pd.concat(splits['test']).sort_values('timestamp').reset_index(drop=True)
 
-        # Salvar
+        Path(save_path).mkdir(parents=True, exist_ok=True)
         train.to_csv(f"{save_path}/train_unified.csv", index=False)
         val.to_csv(f"{save_path}/val_unified.csv",     index=False)
         test.to_csv(f"{save_path}/test_unified.csv",   index=False)
 
-        logger.info(f"\n✅ Split temporal por canal:")
-        logger.info(f"   Treino : {len(train):>8,} | Fraudes: {train['is_fraud'].sum():>6,} ({train['is_fraud'].mean()*100:.2f}%)")
-        logger.info(f"   Val    : {len(val):>8,}   | Fraudes: {val['is_fraud'].sum():>6,}   ({val['is_fraud'].mean()*100:.2f}%)")
-        logger.info(f"   Teste  : {len(test):>8,}  | Fraudes: {test['is_fraud'].sum():>6,}  ({test['is_fraud'].mean()*100:.2f}%)")
+        logger.info(f"\n✅ Split estratificado por canal + classe:")
+        for name, split in [('Treino', train), ('Val', val), ('Teste', test)]:
+            rate = split['is_fraud'].mean() * 100
+            logger.info(f"   {name:<7}: {len(split):>8,} | "
+                        f"Fraudes: {split['is_fraud'].sum():>6,} ({rate:.2f}%)")
 
         return train, val, test
-
 
 # ─── Standalone ───────────────────────────────────────────────────────────────
 
