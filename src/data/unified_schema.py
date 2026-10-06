@@ -199,14 +199,19 @@ class DatasetLoader:
         # Processar timestamp
         ts_raw = df[timestamp_col]
         try:
-            ts = pd.to_datetime(ts_raw, errors='coerce')
+            ts = pd.to_datetime(ts_raw, dayfirst=True, errors='coerce')
             hours = ts.dt.hour.fillna(0).astype(int)
             dows  = ts.dt.dayofweek.fillna(0).astype(int)
+            # Garantir timestamp positivo e válido
             ts_unix = ts.astype(np.int64) // 1_000_000_000
-        except Exception:
-            ts_unix = pd.to_numeric(ts_raw, errors='coerce').fillna(0)
-            hours   = ((ts_unix % 86400) // 3600).astype(int)
-            dows    = ((ts_unix // 86400) % 7).astype(int)
+            # Corrigir timestamps inválidos (negativos ou muito antigos)
+            median_ts = ts_unix[ts_unix > 0].median()
+            ts_unix = ts_unix.where(ts_unix > 0, median_ts)
+        except Exception as e:
+            logger.warning(f"  Erro ao converter timestamp PIX: {e}")
+            ts_unix = pd.Series([1_700_000_000] * len(ts_raw))
+            hours   = pd.Series([0] * len(ts_raw))
+            dows    = pd.Series([0] * len(ts_raw))
 
         # Processar fraud label
         fraud_raw = df[fraud_col].astype(str).str.lower().str.strip()
