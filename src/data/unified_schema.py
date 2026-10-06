@@ -199,7 +199,7 @@ class DatasetLoader:
         # Processar timestamp
         ts_raw = df[timestamp_col]
         try:
-            ts = pd.to_datetime(ts_raw, dayfirst=True, errors='coerce')
+            ts = pd.to_datetime(ts_raw, format='mixed', errors='coerce')
             hours = ts.dt.hour.fillna(0).astype(int)
             dows  = ts.dt.dayofweek.fillna(0).astype(int)
             # Garantir timestamp positivo e válido
