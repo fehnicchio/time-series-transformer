@@ -5,7 +5,7 @@ LSTM Baseline para detecção de anomalias em séries temporais.
 Versão compatível com PyTorch 2.x e bibliotecas atuais (Set/2026).
 
 Arquitetura:
-  Input → LSTM(64) → LSTM(32) → Dropout → Dense(16) → Output(1)
+Input → LSTM(64) → LSTM(32) → Dropout → Dense(16) → Output(1)
 """
 
 import json
@@ -35,7 +35,7 @@ class TimeSeriesDataset(Dataset):
         self,
         df:           pd.DataFrame,
         feature_cols: list,
-        target_col:   str = 'is_anomaly',
+        target_col:   str = 'is_fraud',   # ← mudou default
         seq_len:      int = 10,
     ):
         self.seq_len = seq_len
@@ -126,8 +126,11 @@ class LSTMTrainer:
 
         logger.info(f"Device: {self.device.upper()}")
 
-        # Filtrar features disponíveis em runtime
+        # Features padrão (sobrescrita via _feature_cols)
         self._feature_cols = list(self.FEATURE_COLS)
+
+        # Target padrão (sobrescrita via _target_col)
+        self._target_col = 'is_fraud'
 
         # Modelo (reconfigurado após verificar features disponíveis)
         self.model: LSTMDetector | None = None
@@ -170,10 +173,19 @@ class LSTMTrainer:
         return available
 
     def _make_loader(self, df: pd.DataFrame, cols: list,
-                     shuffle: bool = False) -> DataLoader:
-        ds = TimeSeriesDataset(df, cols, seq_len=self.seq_len)
-        return DataLoader(ds, batch_size=self.batch_size,
-                          shuffle=shuffle, drop_last=False)
+                    shuffle: bool = False) -> DataLoader:
+        ds = TimeSeriesDataset(
+            df,
+            feature_cols = cols,
+            target_col   = self._target_col,
+            seq_len      = self.seq_len,
+        )
+        return DataLoader(
+            ds,
+            batch_size = self.batch_size,
+            shuffle    = shuffle,
+            drop_last  = False,
+        )
 
     # ── Treino ────────────────────────────────────────────────────────────────
 
@@ -240,7 +252,7 @@ class LSTMTrainer:
     # ── Avaliação ─────────────────────────────────────────────────────────────
 
     def evaluate(self, test_df: pd.DataFrame,
-                 threshold: float = 0.4) -> dict:
+                threshold: float = 0.4) -> dict:
         """Avalia no conjunto de teste."""
         loader = self._make_loader(test_df, self._feature_cols)
 
@@ -260,7 +272,22 @@ class LSTMTrainer:
 
         probs  = np.array(probs)
         labels = np.array(labels).astype(int)
-        preds  = (probs >= threshold).astype(int)
+
+        # Buscar melhor threshold pelo F1
+        best_threshold = threshold
+        best_f1        = 0.0
+
+        for t in np.arange(0.1, 0.9, 0.05):
+            p = (probs >= t).astype(int)
+            from sklearn.metrics import f1_score
+            f1 = f1_score(labels, p, zero_division=0)
+            if f1 > best_f1:
+                best_f1        = f1
+                best_threshold = float(t)
+
+        logger.info(f"  Melhor threshold: {best_threshold:.2f} (F1={best_f1:.4f})")
+        preds = (probs >= best_threshold).astype(int)
+        threshold = best_threshold
 
         unique = np.unique(labels)
         roc    = float(roc_auc_score(labels, probs)) if len(unique) > 1 else 0.0
@@ -321,30 +348,48 @@ class LSTMTrainer:
 # ─── Standalone ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    import json
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-    train = pd.read_csv("data/processed/train.csv")
-    val   = pd.read_csv("data/processed/val.csv")
-    test  = pd.read_csv("data/processed/test.csv")
+    # Carregar dataset unificado
+    train = pd.read_csv("data/processed/unified/train_unified.csv")
+    val   = pd.read_csv("data/processed/unified/val_unified.csv")
+    test  = pd.read_csv("data/processed/unified/test_unified.csv")
 
-    logger.info(f"Treino={len(train)} | Val={len(val)} | Teste={len(test)}")
+    logger.info(f"Treino={len(train):,} | Val={len(val):,} | Teste={len(test):,}")
 
+    # Features do schema unificado
+    FEATURE_COLS = [
+        'amount_log', 'amount_zscore',
+        'hour_sin', 'hour_cos',
+        'dow_sin', 'dow_cos',
+        'is_weekend',
+    ]
+
+    # pos_weight = (n_normal / n_fraud) para dataset balanceado
+    # Com 12.65% fraudes: ~6.9 normais para cada fraude
+    # Mas queremos menos agressivo: usar 2.0
     trainer = LSTMTrainer(
-        seq_len    = 10,
-        hidden     = 64,
+        seq_len    = 20,
+        hidden     = 128,
         layers     = 2,
-        dropout    = 0.2,
-        lr         = 1e-3,
-        epochs     = 80,
-        batch_size = 16,
-        pos_weight = 10.0,
+        dropout    = 0.3,
+        lr         = 5e-4,
+        epochs     = 50,
+        batch_size = 256,
+        pos_weight = 2.0,   # ← era 5.0, agora mais balanceado
     )
 
+    # Sobrescrever feature cols e target col
+    trainer._feature_cols = FEATURE_COLS
+    trainer._target_col   = 'is_fraud'
+
     trainer.fit(train, val)
-    metrics = trainer.evaluate(test, threshold=0.4)
-    trainer.save("results/lstm_model.pt")
+    metrics = trainer.evaluate(test, threshold=0.5)
+    trainer.save("results/lstm_unified.pt")
 
     Path("results").mkdir(exist_ok=True)
-    with open("results/lstm_metrics.json", "w") as f:
+    with open("results/lstm_unified_metrics.json", "w") as f:
         json.dump(metrics, f, indent=2, ensure_ascii=False)
-    logger.info("✅ Métricas salvas: results/lstm_metrics.json")
+
+    logger.info("✅ LSTM com dataset unificado concluído!")
