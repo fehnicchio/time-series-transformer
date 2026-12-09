@@ -1,0 +1,250 @@
+{
+  "channel": "credit_card",
+  "history": [
+    {
+      "amount": 334.14,
+      "hour": 3,
+      "day_of_week": 4
+    },
+    {
+      "amount": 63.28,
+      "hour": 3,
+      "day_of_week": 4
+    },
+    {
+      "amount": 8.6,
+      "hour": 4,
+      "day_of_week": 4
+    },
+    {
+      "amount": 114.64,
+      "hour": 5,
+      "day_of_week": 4
+    },
+    {
+      "amount": 7.67,
+      "hour": 5,
+      "day_of_week": 4
+    },
+    {
+      "amount": 41.39,
+      "hour": 6,
+      "day_of_week": 4
+    },
+    {
+      "amount": 93.26,
+      "hour": 7,
+      "day_of_week": 4
+    },
+    {
+      "amount": 73.95,
+      "hour": 7,
+      "day_of_week": 4
+    },
+    {
+      "amount": 60.39,
+      "hour": 8,
+      "day_of_week": 4
+    },
+    {
+      "amount": 71.58,
+      "hour": 9,
+      "day_of_week": 4
+    },
+    {
+      "amount": 126.9,
+      "hour": 11,
+      "day_of_week": 4
+    },
+    {
+      "amount": 3.64,
+      "hour": 12,
+      "day_of_week": 4
+    },
+    {
+      "amount": 80.08,
+      "hour": 12,
+      "day_of_week": 4
+    },
+    {
+      "amount": 63.51,
+      "hour": 12,
+      "day_of_week": 4
+    },
+    {
+      "amount": 2.03,
+      "hour": 12,
+      "day_of_week": 4
+    },
+    {
+      "amount": 13.07,
+      "hour": 12,
+      "day_of_week": 4
+    },
+    {
+      "amount": 83.34,
+      "hour": 13,
+      "day_of_week": 4
+    },
+    {
+      "amount": 8.82,
+      "hour": 13,
+      "day_of_week": 4
+    },
+    {
+      "amount": 69.33,
+      "hour": 13,
+      "day_of_week": 4
+    },
+    {
+      "amount": 83.54,
+      "hour": 13,
+      "day_of_week": 4
+    },
+    {
+      "amount": 120.7,
+      "hour": 14,
+      "day_of_week": 4
+    },
+    {
+      "amount": 68.12,
+      "hour": 14,
+      "day_of_week": 4
+    },
+    {
+      "amount": 6.44,
+      "hour": 14,
+      "day_of_week": 4
+    },
+    {
+      "amount": 69.7,
+      "hour": 14,
+      "day_of_week": 4
+    },
+    {
+      "amount": 9.49,
+      "hour": 15,
+      "day_of_week": 4
+    },
+    {
+      "amount": 74.84,
+      "hour": 15,
+      "day_of_week": 4
+    },
+    {
+      "amount": 38.66,
+      "hour": 15,
+      "day_of_week": 4
+    },
+    {
+      "amount": 36.21,
+      "hour": 16,
+      "day_of_week": 4
+    },
+    {
+      "amount": 172.49,
+      "hour": 16,
+      "day_of_week": 4
+    },
+    {
+      "amount": 9.51,
+      "hour": 16,
+      "day_of_week": 4
+    },
+    {
+      "amount": 8.74,
+      "hour": 16,
+      "day_of_week": 4
+    },
+    {
+      "amount": 14.6,
+      "hour": 16,
+      "day_of_week": 4
+    },
+    {
+      "amount": 3.45,
+      "hour": 17,
+      "day_of_week": 4
+    },
+    {
+      "amount": 92.91,
+      "hour": 18,
+      "day_of_week": 4
+    },
+    {
+      "amount": 115.56,
+      "hour": 18,
+      "day_of_week": 4
+    },
+    {
+      "amount": 30.94,
+      "hour": 18,
+      "day_of_week": 4
+    },
+    {
+      "amount": 2.37,
+      "hour": 19,
+      "day_of_week": 4
+    },
+    {
+      "amount": 7.22,
+      "hour": 19,
+      "day_of_week": 4
+    },
+    {
+      "amount": 2.22,
+      "hour": 20,
+      "day_of_week": 4
+    },
+    {
+      "amount": 78.19,
+      "hour": 20,
+      "day_of_week": 4
+    },
+    {
+      "amount": 42.79,
+      "hour": 20,
+      "day_of_week": 4
+    },
+    {
+      "amount": 240.69,
+      "hour": 21,
+      "day_of_week": 4
+    },
+    {
+      "amount": 46.28,
+      "hour": 22,
+      "day_of_week": 4
+    },
+    {
+      "amount": 851.6,
+      "hour": 22,
+      "day_of_week": 4
+    },
+    {
+      "amount": 911.81,
+      "hour": 22,
+      "day_of_week": 4
+    },
+    {
+      "amount": 22.44,
+      "hour": 22,
+      "day_of_week": 4
+    },
+    {
+      "amount": 110.59,
+      "hour": 22,
+      "day_of_week": 4
+    },
+    {
+      "amount": 966.17,
+      "hour": 22,
+      "day_of_week": 4
+    }
+  ],
+  "current": {
+    "amount": 49.16,
+    "hour": 23,
+    "day_of_week": 4
+  }
+}

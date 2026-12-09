@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Rede neural do projeto de detecção de fraude (ilustração simplificada)</title>
+<desc>Camadas de entrada, seleção de variáveis, memória, atenção e saída, com as ligações (pesos) entre camadas, um zoom em um neurônio e o ciclo de aprendizado dos pesos.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs>
+<rect width="1240" height="720" fill="#ffffff"/>
+<text x="40" y="42" font-size="22" fill="#1f2933" text-anchor="start" font-weight="700">Rede neural do projeto: visão ilustrativa</text>
+<text x="40" y="66" font-size="13" fill="#6b7280" text-anchor="start" font-weight="400">Simplificação do Temporal Fusion Transformer. Nós e pesos são ilustrativos; o modelo real tem hidden_size 128 e 1.041.686 parâmetros.</text>
+<line x1="201" y1="160" x2="338" y2="195.0" stroke="#eb6834" stroke-width="0.58" stroke-opacity="0.17"/>
+<line x1="201" y1="160" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="0.64" stroke-opacity="0.19"/>
+<line x1="201" y1="160" x2="338" y2="291.0" stroke="#2a78d6" stroke-width="2.39" stroke-opacity="0.59"/>
+<line x1="201" y1="160" x2="338" y2="339.0" stroke="#eb6834" stroke-width="0.51" stroke-opacity="0.16"/>
+<line x1="201" y1="160" x2="338" y2="387.0" stroke="#2a78d6" stroke-width="0.39" stroke-opacity="0.13"/>
+<line x1="201" y1="160" x2="338" y2="435.0" stroke="#2a78d6" stroke-width="0.77" stroke-opacity="0.22"/>
+<line x1="201" y1="198" x2="338" y2="195.0" stroke="#eb6834" stroke-width="1.86" stroke-opacity="0.47"/>
+<line x1="201" y1="198" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="0.41" stroke-opacity="0.13"/>
+<line x1="201" y1="198" x2="338" y2="291.0" stroke="#2a78d6" stroke-width="0.97" stroke-opacity="0.26"/>
+<line x1="201" y1="198" x2="338" y2="339.0" stroke="#2a78d6" stroke-width="1.76" stroke-opacity="0.44"/>
+<line x1="201" y1="198" x2="338" y2="387.0" stroke="#eb6834" stroke-width="2.30" stroke-opacity="0.57"/>
+<line x1="201" y1="198" x2="338" y2="435.0" stroke="#eb6834" stroke-width="1.29" stroke-opacity="0.34"/>
+<line x1="201" y1="236" x2="338" y2="195.0" stroke="#eb6834" stroke-width="2.31" stroke-opacity="0.57"/>
+<line x1="201" y1="236" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="1.84" stroke-opacity="0.46"/>
+<line x1="201" y1="236" x2="338" y2="291.0" stroke="#2a78d6" stroke-width="1.28" stroke-opacity="0.33"/>
+<line x1="201" y1="236" x2="338" y2="339.0" stroke="#eb6834" stroke-width="2.55" stroke-opacity="0.62"/>
+<line x1="201" y1="236" x2="338" y2="387.0" stroke="#2a78d6" stroke-width="2.66" stroke-opacity="0.65"/>
+<line x1="201" y1="236" x2="338" y2="435.0" stroke="#2a78d6" stroke-width="2.58" stroke-opacity="0.63"/>
+<line x1="201" y1="274" x2="338" y2="195.0" stroke="#2a78d6" stroke-width="1.09" stroke-opacity="0.29"/>
+<line x1="201" y1="274" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="0.90" stroke-opacity="0.25"/>
+<line x1="201" y1="274" x2="338" y2="291.0" stroke="#eb6834" stroke-width="1.99" stroke-opacity="0.50"/>
+<line x1="201" y1="274" x2="338" y2="339.0" stroke="#eb6834" stroke-width="2.68" stroke-opacity="0.65"/>
+<line x1="201" y1="274" x2="338" y2="387.0" stroke="#2a78d6" stroke-width="0.49" stroke-opacity="0.15"/>
+<line x1="201" y1="274" x2="338" y2="435.0" stroke="#eb6834" stroke-width="2.46" stroke-opacity="0.60"/>
+<line x1="201" y1="312" x2="338" y2="195.0" stroke="#eb6834" stroke-width="1.84" stroke-opacity="0.46"/>
+<line x1="201" y1="312" x2="338" y2="243.0" stroke="#eb6834" stroke-width="1.59" stroke-opacity="0.40"/>
+<line x1="201" y1="312" x2="338" y2="291.0" stroke="#eb6834" stroke-width="2.61" stroke-opacity="0.64"/>
+<line x1="201" y1="312" x2="338" y2="339.0" stroke="#eb6834" stroke-width="0.52" stroke-opacity="0.16"/>
+<line x1="201" y1="312" x2="338" y2="387.0" stroke="#eb6834" stroke-width="0.64" stroke-opacity="0.19"/>
+<line x1="201" y1="312" x2="338" y2="435.0" stroke="#2a78d6" stroke-width="1.99" stroke-opacity="0.50"/>
+<line x1="201" y1="350" x2="338" y2="195.0" stroke="#2a78d6" stroke-width="0.44" stroke-opacity="0.14"/>
+<line x1="201" y1="350" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="1.02" stroke-opacity="0.27"/>
+<line x1="201" y1="350" x2="338" y2="291.0" stroke="#eb6834" stroke-width="0.35" stroke-opacity="0.12"/>
+<line x1="201" y1="350" x2="338" y2="339.0" stroke="#2a78d6" stroke-width="1.13" stroke-opacity="0.30"/>
+<line x1="201" y1="350" x2="338" y2="387.0" stroke="#eb6834" stroke-width="0.55" stroke-opacity="0.17"/>
+<line x1="201" y1="350" x2="338" y2="435.0" stroke="#eb6834" stroke-width="1.41" stroke-opacity="0.36"/>
+<line x1="201" y1="388" x2="338" y2="195.0" stroke="#2a78d6" stroke-width="2.74" stroke-opacity="0.67"/>
+<line x1="201" y1="388" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="2.73" stroke-opacity="0.67"/>
+<line x1="201" y1="388" x2="338" y2="291.0" stroke="#2a78d6" stroke-width="1.98" stroke-opacity="0.49"/>
+<line x1="201" y1="388" x2="338" y2="339.0" stroke="#2a78d6" stroke-width="1.35" stroke-opacity="0.35"/>
+<line x1="201" y1="388" x2="338" y2="387.0" stroke="#eb6834" stroke-width="1.24" stroke-opacity="0.32"/>
+<line x1="201" y1="388" x2="338" y2="435.0" stroke="#eb6834" stroke-width="1.65" stroke-opacity="0.42"/>
+<line x1="201" y1="426" x2="338" y2="195.0" stroke="#eb6834" stroke-width="1.36" stroke-opacity="0.35"/>
+<line x1="201" y1="426" x2="338" y2="243.0" stroke="#eb6834" stroke-width="2.41" stroke-opacity="0.59"/>
+<line x1="201" y1="426" x2="338" y2="291.0" stroke="#2a78d6" stroke-width="1.63" stroke-opacity="0.41"/>
+<line x1="201" y1="426" x2="338" y2="339.0" stroke="#eb6834" stroke-width="0.83" stroke-opacity="0.23"/>
+<line x1="201" y1="426" x2="338" y2="387.0" stroke="#2a78d6" stroke-width="2.01" stroke-opacity="0.50"/>
+<line x1="201" y1="426" x2="338" y2="435.0" stroke="#eb6834" stroke-width="0.89" stroke-opacity="0.24"/>
+<line x1="201" y1="470" x2="338" y2="195.0" stroke="#2a78d6" stroke-width="2.55" stroke-opacity="0.62"/>
+<line x1="201" y1="470" x2="338" y2="243.0" stroke="#2a78d6" stroke-width="2.02" stroke-opacity="0.50"/>
+<line x1="201" y1="470" x2="338" y2="291.0" stroke="#eb6834" stroke-width="2.75" stroke-opacity="0.67"/>
+<line x1="201" y1="470" x2="338" y2="339.0" stroke="#eb6834" stroke-width="1.74" stroke-opacity="0.44"/>
+<line x1="201" y1="470" x2="338" y2="387.0" stroke="#2a78d6" stroke-width="2.32" stroke-opacity="0.57"/>
+<line x1="201" y1="470" x2="338" y2="435.0" stroke="#eb6834" stroke-width="0.49" stroke-opacity="0.15"/>
+<line x1="362" y1="195.0" x2="498" y2="203.0" stroke="#2a78d6" stroke-width="2.66" stroke-opacity="0.65"/>
+<line x1="362" y1="195.0" x2="498" y2="259.0" stroke="#eb6834" stroke-width="0.84" stroke-opacity="0.23"/>
+<line x1="362" y1="195.0" x2="498" y2="315.0" stroke="#eb6834" stroke-width="2.40" stroke-opacity="0.59"/>
+<line x1="362" y1="195.0" x2="498" y2="371.0" stroke="#2a78d6" stroke-width="0.97" stroke-opacity="0.26"/>
+<line x1="362" y1="195.0" x2="498" y2="427.0" stroke="#2a78d6" stroke-width="1.69" stroke-opacity="0.43"/>
+<line x1="362" y1="243.0" x2="498" y2="203.0" stroke="#eb6834" stroke-width="1.46" stroke-opacity="0.37"/>
+<line x1="362" y1="243.0" x2="498" y2="259.0" stroke="#eb6834" stroke-width="2.33" stroke-opacity="0.57"/>
+<line x1="362" y1="243.0" x2="498" y2="315.0" stroke="#eb6834" stroke-width="1.15" stroke-opacity="0.30"/>
+<line x1="362" y1="243.0" x2="498" y2="371.0" stroke="#2a78d6" stroke-width="2.58" stroke-opacity="0.63"/>
+<line x1="362" y1="243.0" x2="498" y2="427.0" stroke="#2a78d6" stroke-width="1.59" stroke-opacity="0.40"/>
+<line x1="362" y1="291.0" x2="498" y2="203.0" stroke="#eb6834" stroke-width="2.18" stroke-opacity="0.54"/>
+<line x1="362" y1="291.0" x2="498" y2="259.0" stroke="#eb6834" stroke-width="1.57" stroke-opacity="0.40"/>
+<line x1="362" y1="291.0" x2="498" y2="315.0" stroke="#eb6834" stroke-width="2.26" stroke-opacity="0.56"/>
+<line x1="362" y1="291.0" x2="498" y2="371.0" stroke="#eb6834" stroke-width="2.46" stroke-opacity="0.60"/>
+<line x1="362" y1="291.0" x2="498" y2="427.0" stroke="#2a78d6" stroke-width="1.78" stroke-opacity="0.45"/>
+<line x1="362" y1="339.0" x2="498" y2="203.0" stroke="#eb6834" stroke-width="1.90" stroke-opacity="0.47"/>
+<line x1="362" y1="339.0" x2="498" y2="259.0" stroke="#2a78d6" stroke-width="0.63" stroke-opacity="0.19"/>
+<line x1="362" y1="339.0" x2="498" y2="315.0" stroke="#eb6834" stroke-width="0.60" stroke-opacity="0.18"/>
+<line x1="362" y1="339.0" x2="498" y2="371.0" stroke="#eb6834" stroke-width="1.83" stroke-opacity="0.46"/>
+<line x1="362" y1="339.0" x2="498" y2="427.0" stroke="#2a78d6" stroke-width="1.46" stroke-opacity="0.38"/>
+<line x1="362" y1="387.0" x2="498" y2="203.0" stroke="#eb6834" stroke-width="2.12" stroke-opacity="0.53"/>
+<line x1="362" y1="387.0" x2="498" y2="259.0" stroke="#2a78d6" stroke-width="1.04" stroke-opacity="0.28"/>
+<line x1="362" y1="387.0" x2="498" y2="315.0" stroke="#eb6834" stroke-width="2.19" stroke-opacity="0.54"/>
+<line x1="362" y1="387.0" x2="498" y2="371.0" stroke="#eb6834" stroke-width="0.73" stroke-opacity="0.21"/>
+<line x1="362" y1="387.0" x2="498" y2="427.0" stroke="#eb6834" stroke-width="1.73" stroke-opacity="0.44"/>
+<line x1="362" y1="435.0" x2="498" y2="203.0" stroke="#eb6834" stroke-width="1.45" stroke-opacity="0.37"/>
+<line x1="362" y1="435.0" x2="498" y2="259.0" stroke="#2a78d6" stroke-width="2.61" stroke-opacity="0.64"/>
+<line x1="362" y1="435.0" x2="498" y2="315.0" stroke="#2a78d6" stroke-width="1.81" stroke-opacity="0.45"/>
+<line x1="362" y1="435.0" x2="498" y2="371.0" stroke="#eb6834" stroke-width="1.29" stroke-opacity="0.34"/>
+<line x1="362" y1="435.0" x2="498" y2="427.0" stroke="#2a78d6" stroke-width="2.20" stroke-opacity="0.54"/>
+<line x1="522" y1="203.0" x2="658" y2="203.0" stroke="#eb6834" stroke-width="1.74" stroke-opacity="0.44"/>
+<line x1="522" y1="203.0" x2="658" y2="259.0" stroke="#eb6834" stroke-width="0.86" stroke-opacity="0.24"/>
+<line x1="522" y1="203.0" x2="658" y2="315.0" stroke="#2a78d6" stroke-width="2.05" stroke-opacity="0.51"/>
+<line x1="522" y1="203.0" x2="658" y2="371.0" stroke="#2a78d6" stroke-width="1.03" stroke-opacity="0.28"/>
+<line x1="522" y1="203.0" x2="658" y2="427.0" stroke="#eb6834" stroke-width="2.27" stroke-opacity="0.56"/>
+<line x1="522" y1="259.0" x2="658" y2="203.0" stroke="#2a78d6" stroke-width="2.70" stroke-opacity="0.66"/>
+<line x1="522" y1="259.0" x2="658" y2="259.0" stroke="#eb6834" stroke-width="1.73" stroke-opacity="0.44"/>
+<line x1="522" y1="259.0" x2="658" y2="315.0" stroke="#eb6834" stroke-width="1.51" stroke-opacity="0.39"/>
+<line x1="522" y1="259.0" x2="658" y2="371.0" stroke="#2a78d6" stroke-width="1.66" stroke-opacity="0.42"/>
+<line x1="522" y1="259.0" x2="658" y2="427.0" stroke="#eb6834" stroke-width="1.17" stroke-opacity="0.31"/>
+<line x1="522" y1="315.0" x2="658" y2="203.0" stroke="#eb6834" stroke-width="1.33" stroke-opacity="0.34"/>
+<line x1="522" y1="315.0" x2="658" y2="259.0" stroke="#eb6834" stroke-width="2.40" stroke-opacity="0.59"/>
+<line x1="522" y1="315.0" x2="658" y2="315.0" stroke="#eb6834" stroke-width="2.32" stroke-opacity="0.57"/>
+<line x1="522" y1="315.0" x2="658" y2="371.0" stroke="#2a78d6" stroke-width="0.75" stroke-opacity="0.21"/>
+<line x1="522" y1="315.0" x2="658" y2="427.0" stroke="#eb6834" stroke-width="1.58" stroke-opacity="0.40"/>
+<line x1="522" y1="371.0" x2="658" y2="203.0" stroke="#2a78d6" stroke-width="0.84" stroke-opacity="0.23"/>
+<line x1="522" y1="371.0" x2="658" y2="259.0" stroke="#eb6834" stroke-width="0.97" stroke-opacity="0.26"/>
+<line x1="522" y1="371.0" x2="658" y2="315.0" stroke="#eb6834" stroke-width="0.57" stroke-opacity="0.17"/>
+<line x1="522" y1="371.0" x2="658" y2="371.0" stroke="#2a78d6" stroke-width="2.55" stroke-opacity="0.63"/>
+<line x1="522" y1="371.0" x2="658" y2="427.0" stroke="#eb6834" stroke-width="0.43" stroke-opacity="0.14"/>
+<line x1="522" y1="427.0" x2="658" y2="203.0" stroke="#2a78d6" stroke-width="0.71" stroke-opacity="0.20"/>
+<line x1="522" y1="427.0" x2="658" y2="259.0" stroke="#2a78d6" stroke-width="2.11" stroke-opacity="0.52"/>
+<line x1="522" y1="427.0" x2="658" y2="315.0" stroke="#eb6834" stroke-width="1.87" stroke-opacity="0.47"/>
+<line x1="522" y1="427.0" x2="658" y2="371.0" stroke="#eb6834" stroke-width="2.01" stroke-opacity="0.50"/>
+<line x1="522" y1="427.0" x2="658" y2="427.0" stroke="#2a78d6" stroke-width="2.31" stroke-opacity="0.57"/>
+<line x1="682" y1="203.0" x2="783" y2="315" stroke="#2a78d6" stroke-width="1.88" stroke-opacity="0.47"/>
+<line x1="682" y1="259.0" x2="783" y2="315" stroke="#eb6834" stroke-width="1.55" stroke-opacity="0.40"/>
+<line x1="682" y1="315.0" x2="783" y2="315" stroke="#eb6834" stroke-width="1.84" stroke-opacity="0.46"/>
+<line x1="682" y1="371.0" x2="783" y2="315" stroke="#2a78d6" stroke-width="1.50" stroke-opacity="0.38"/>
+<line x1="682" y1="427.0" x2="783" y2="315" stroke="#2a78d6" stroke-width="2.46" stroke-opacity="0.60"/>
+<circle cx="190" cy="160" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="198" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="236" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="274" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="312" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="350" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="388" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="426" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="190" cy="470" r="11" fill="#eef4fc" stroke="#52606d" stroke-width="1.4" stroke-dasharray="3 3"/>
+<circle cx="350" cy="195.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="350" cy="243.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="350" cy="291.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="350" cy="339.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="350" cy="387.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="350" cy="435.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="510" cy="203.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="510" cy="259.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="510" cy="315.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="510" cy="371.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="510" cy="427.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="670" cy="203.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="670" cy="259.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="670" cy="315.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="670" cy="371.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="670" cy="427.0" r="12" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4"/>
+<circle cx="800" cy="315" r="17" fill="#fdeee7" stroke="#eb6834" stroke-width="2"/>
+<text x="170" y="164" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">amount_log</text>
+<text x="170" y="202" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">amount_zscore</text>
+<text x="170" y="240" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">amount_bin</text>
+<text x="170" y="278" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">hour_sin</text>
+<text x="170" y="316" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">hour_cos</text>
+<text x="170" y="354" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">dow_sin</text>
+<text x="170" y="392" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">dow_cos</text>
+<text x="170" y="430" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">is_weekend</text>
+<text x="170" y="474" font-size="12" fill="#1f2933" text-anchor="end" font-weight="400">canal (fixo)</text>
+<text x="190" y="106" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700">Entrada</text>
+<text x="190" y="122" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">9 valores</text>
+<text x="350" y="106" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700">Camada 1</text>
+<text x="350" y="122" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">seleção</text>
+<text x="510" y="106" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700">Camada 2</text>
+<text x="510" y="122" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">memória</text>
+<text x="670" y="106" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700">Camada 3</text>
+<text x="670" y="122" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">atenção</text>
+<text x="800" y="106" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700">Saída</text>
+<text x="800" y="122" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">score</text>
+<text x="190" y="512" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">a cada transação da</text>
+<text x="190" y="528" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">janela: 48 anteriores</text>
+<text x="190" y="544" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">+ a atual</text>
+<text x="350" y="512" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">escolhe quais</text>
+<text x="350" y="528" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">características</text>
+<text x="350" y="544" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">pesam mais</text>
+<text x="510" y="512" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">lê a sequência e</text>
+<text x="510" y="528" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">lembra do que</text>
+<text x="510" y="544" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">já viu</text>
+<text x="670" y="512" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">liga transações</text>
+<text x="670" y="528" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">distantes dentro</text>
+<text x="670" y="544" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">da janela</text>
+<text x="800" y="512" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">1 número</text>
+<text x="800" y="528" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">(logit)</text>
+<line x1="40" y1="574" x2="74" y2="574" stroke="#2a78d6" stroke-width="2.6" stroke-opacity="0.7"/>
+<text x="82" y="578" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400">peso positivo</text>
+<line x1="176" y1="574" x2="210" y2="574" stroke="#eb6834" stroke-width="2.6" stroke-opacity="0.7"/>
+<text x="218" y="578" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400">peso negativo</text>
+<line x1="316" y1="574" x2="350" y2="574" stroke="#52606d" stroke-width="0.6" stroke-opacity="0.6"/>
+<text x="358" y="578" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400">linha mais grossa = peso maior = mais influência</text>
+<rect x="846" y="94" width="376" height="450" rx="10" fill="#fafafa" stroke="#e1e0d9"/>
+<text x="860" y="120" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700">Zoom em um neurônio</text>
+<text x="860" y="138" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400">o que cada ligação faz, com números de exemplo</text>
+<rect x="860" y="184" width="140" height="32" rx="6" fill="#eef4fc" stroke="#52606d"/>
+<text x="930" y="204" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">amount_zscore = 2,1</text>
+<line x1="1000" y1="200" x2="1106" y2="267.5" stroke="#2a78d6" stroke-width="3.0" stroke-opacity="0.8"/>
+<rect x="1017.0" y="215.75" width="72" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1053.0" y="228.75" font-size="12" fill="#2a78d6" text-anchor="middle" font-weight="700">w = +1,2</text>
+<rect x="860" y="274" width="140" height="32" rx="6" fill="#eef4fc" stroke="#52606d"/>
+<text x="930" y="294" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">hour_cos = 0,7</text>
+<line x1="1000" y1="290" x2="1106" y2="290.0" stroke="#2a78d6" stroke-width="1.7" stroke-opacity="0.8"/>
+<rect x="1017.0" y="272.0" width="72" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1053.0" y="285.0" font-size="12" fill="#2a78d6" text-anchor="middle" font-weight="700">w = +0,5</text>
+<rect x="860" y="364" width="140" height="32" rx="6" fill="#eef4fc" stroke="#52606d"/>
+<text x="930" y="384" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">is_weekend = 1</text>
+<line x1="1000" y1="380" x2="1106" y2="312.5" stroke="#eb6834" stroke-width="1.5" stroke-opacity="0.8"/>
+<rect x="1017.0" y="328.25" width="72" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1053.0" y="341.25" font-size="12" fill="#eb6834" text-anchor="middle" font-weight="700">w = -0,4</text>
+<circle cx="1140" cy="290" r="34" fill="#f4f5f7" stroke="#52606d" stroke-width="2"/>
+<text x="1140" y="297" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700">Σ + f</text>
+<line x1="1140" y1="368" x2="1140" y2="326" stroke="#52606d" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1140" y="384" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">viés b = -0,5</text>
+<text x="860" y="430" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400">z = soma de (entrada × peso) + viés</text>
+<text x="860" y="450" font-size="12" fill="#1f2933" text-anchor="start" font-weight="400">z = 2,1×(+1,2) + 0,7×(+0,5) + 1×(-0,4) + (-0,5)</text>
+<text x="860" y="470" font-size="12" fill="#1f2933" text-anchor="start" font-weight="700">z = 1,97</text>
+<text x="860" y="494" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400">saída do neurônio = f(z). Com f = sigmoide:</text>
+<text x="860" y="514" font-size="12" fill="#1f2933" text-anchor="start" font-weight="700">f(1,97) = 0,878</text>
+<line x1="1174" y1="290" x2="1202" y2="290" stroke="#52606d" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1188" y="280" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400">f(z)</text>
+<text x="40" y="612" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700">Da saída da rede ao alerta</text>
+<rect x="40" y="622" width="118" height="40" rx="8" fill="#f4f5f7" stroke="#52606d"/>
+<text x="99.0" y="646" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">logit</text>
+<line x1="161" y1="642" x2="181" y2="642" stroke="#52606d" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="184" y="622" width="118" height="40" rx="8" fill="#f4f5f7" stroke="#52606d"/>
+<text x="243.0" y="646" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">sigmoide</text>
+<line x1="305" y1="642" x2="325" y2="642" stroke="#52606d" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="328" y="622" width="118" height="40" rx="8" fill="#f4f5f7" stroke="#52606d"/>
+<text x="387.0" y="646" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">score de 0 a 1</text>
+<line x1="449" y1="642" x2="469" y2="642" stroke="#52606d" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="472" y="622" width="118" height="40" rx="8" fill="#f4f5f7" stroke="#52606d"/>
+<text x="531.0" y="646" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">score ≥ 0,6615 ?</text>
+<line x1="593" y1="642" x2="613" y2="642" stroke="#52606d" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="616" y="622" width="134" height="40" rx="8" fill="#fdeee7" stroke="#52606d"/>
+<text x="683.0" y="646" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700">alerta: sim / não</text>
+<text x="860" y="612" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700">Como os pesos são aprendidos</text>
+<text x="860" y="636" font-size="12" fill="#1f2933" text-anchor="start" font-weight="400">1. A rede dá um score a cada transação do treino.</text>
+<text x="860" y="656" font-size="12" fill="#1f2933" text-anchor="start" font-weight="400">2. Compara com o rótulo real (errar uma fraude pesa 8x).</text>
+<text x="860" y="676" font-size="12" fill="#1f2933" text-anchor="start" font-weight="400">3. Ajusta cada peso um pouco, no sentido que erra menos.</text>
+<text x="860" y="696" font-size="12" fill="#1f2933" text-anchor="start" font-weight="400">4. Repete por várias épocas, até a validação parar de melhorar.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxODk2OWIyNy0xNGFhLTQ2OTAtYTJmNi0wM2VlNjFmYjAwNWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFBcJVqIJUHGHuIC8YFk6vcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0OGYzYTczZS02YjA2LTRhOTYtOTU2ZC01MDI0OTI5OWRmOGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxFhmYcrdqPNOQBEg7nXVggAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggYvD5ZB9hKV6/sfEwXrJegWJuLAbltmh3qdoyR4iQzHmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFWUSbS8mGj8cFwsvwNIMmsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINRx4Sae8lp/PPwOCxoobqArnTUG3Co4J1GOSVj0sV1HZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWJVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE4OTY5YjI3LTE0YWEtNDY5MC1hMmY2LTAzZWU2MWZiMDA1Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhhZTIwZGJmLTk1MzgtNGIzZC04Y2ZkLTk5ZmRmODc0Njk0YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBi8PlkH2EpXr+x8TBesl6BYm4sBuW2aHep2jJHiJDMeaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGgKeydiF3rp7x/AxoexCCUpVhzZoerBoT1hjiAmHEA+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggqqFfZH7hd/OxeHqREdeDWj/2KjCKt9SwoexNKQ/BHxB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDGCg6VyDJ8ahpmAxnLoVOCgVkxrF7DMR4Ra9wBVGhkPY8Z8Inqq6PMzOVCfO6zy7QJtg756WJVHioar9jKx9/E=</c2pa:manifest></metadata></svg>
